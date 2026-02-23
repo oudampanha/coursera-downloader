@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Panha Coursera Downloader",
+  "version": "1.0",
+  "description": "Download videos directly from Coursera courses.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://*.coursera.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Download Coursera Video"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.coursera.org/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
